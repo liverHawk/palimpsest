@@ -1,11 +1,13 @@
-import { createClient } from "@libsql/client";
-import { NextResponse } from "next/server";
+"use server";
 
-const client = createClient({
-    url: process.env.TURSO_DATABASE_URL || "",
-    authToken: process.env.TURSO_AUTH_TOKEN || "",
+import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
+
+console.log(process.env.TURSO_DATABASE_URL!, process.env.TURSO_AUTH_TOKEN!);
+
+export const client = createClient({
+    url: process.env.TURSO_DATABASE_URL!,
+    authToken: process.env.TURSO_AUTH_TOKEN!,
 });
 
-export const POST = async () => {
-    const result = await client.execute("CREATE TABLE auth_users;")
-}
+export const db = drizzle(client)
