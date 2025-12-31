@@ -6,14 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:serve": "turso dev -f db/local/local.db",
+    "db:migrate": "npx drizzle-kit migrate"
   },
   "dependencies": {
     "@better-auth/passkey": "^1.4.3",
     "@libsql/client": "^0.15.15",
+    "@octokit/rest": "^22.0.1",
     "better-auth": "^1.4.3",
     "drizzle-orm": "^0.44.7",
     "next": "16.0.5",
+    "octokit": "^5.0.5",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
